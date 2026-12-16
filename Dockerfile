@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # RUN echo "deb http://ubuntu.com noble universe" >> /etc/apt/sources.list
 
 RUN for i in 1 2 3; do \
-        apt-get update && apt-get install -y --fix-missing--no-install-recommends \
+        apt-get update && apt-get install -y --fix-missing --no-install-recommends \
             ca-certificates \
             curl \
             gnupg2 \

@@ -618,6 +618,12 @@ class GeneralContact(models.Model):
         null=True,
         blank=True
     )
+    subject_type = models.CharField(
+        'Subject Type',
+        max_length=100,
+        null=True,
+        blank=True
+    )
     created = models.DateTimeField(
         'Created',
         auto_now_add=True

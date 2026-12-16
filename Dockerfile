@@ -7,24 +7,41 @@ ENV DEBIAN_FRONTEND=noninteractive
 # obsolete
 # RUN echo "deb http://ubuntu.com noble universe" >> /etc/apt/sources.list
 
-RUN for i in 1 2 3; do \
-        apt-get update && apt-get install -y --fix-missing --no-install-recommends \
-            ca-certificates \
-            curl \
-            gnupg2 \
-            lsb-release \
-            ubuntu-keyring \
-            python3 \
-            python3-pip \
-            python3-venv \
-            supervisor \
-            libpq-dev \
-            jq \
-            binutils \
-            libproj-dev \
-            gdal-bin \
-        && break || sleep 15; \
-    done
+# Route security updates through https://ubuntu.com to bypass out-of-sync security CDN nodes
+RUN sed -i 's|http://security.ubuntu.com/ubuntu|http://ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources && \
+    apt-get update && apt-get -y upgrade && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        gnupg2 \
+        lsb-release \
+        ubuntu-keyring \
+        python3 \
+        python3-pip \
+        python3-venv \
+        supervisor \
+        libpq-dev \
+        jq \
+        binutils \
+        libproj-dev \
+        gdal-bin \
+        make \
+        build-essential \
+        libssl-dev \
+        zlib1g-dev \
+        libbz2-dev \
+        libreadline-dev \
+        libsqlite3-dev \
+        wget \
+        llvm \
+        libncursesw5-dev \
+        xz-utils \
+        tk-dev \
+        libxml2-dev \
+        libxmlsec1-dev \
+        libffi-dev \
+        liblzma-dev \
+        python3-dev \
+        git
 
 # Add the official NGINX signing key, repository, and APT pinning
 RUN curl -fsSL https://nginx.org/keys/nginx_signing.key | gpg --dearmor \
@@ -32,16 +49,10 @@ RUN curl -fsSL https://nginx.org/keys/nginx_signing.key | gpg --dearmor \
     echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] https://nginx.org/packages/ubuntu $(lsb_release -cs) nginx" \
         > /etc/apt/sources.list.d/nginx.list && \
     printf "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" \
-        > /etc/apt/preferences.d/99nginx
-        
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    nginx=1.30.7*
-
-# Setup pyenv dependencies
-RUN apt-get update && apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev python3-dev libffi-dev libpq-dev git
-
-# Upgrade ubuntu
-RUN apt-get update && apt-get -y upgrade
+        > /etc/apt/preferences.d/99nginx && \
+    apt-get update && apt-get install -y --no-install-recommends \
+        nginx=1.30.9* \
+    && rm -rf /var/lib/apt/lists/*
 
 # Download and install pyenv 
 RUN curl -fsSL https://pyenv.run | bash

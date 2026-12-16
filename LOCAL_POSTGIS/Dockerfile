@@ -1,4 +1,4 @@
-FROM postgis/postgis:13-3.4
+FROM postgis/postgis:17-3.7
 
 COPY ./z_api_init.sh /docker-entrypoint-initdb.d/11_z_api_init.sh
 COPY ./z_init.sql /z_init.sql

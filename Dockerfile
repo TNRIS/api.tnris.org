@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # RUN echo "deb http://ubuntu.com noble universe" >> /etc/apt/sources.list
 
 # Route security updates through https://ubuntu.com to bypass out-of-sync security CDN nodes
-RUN sed -i 's|http://security.ubuntu.com/ubuntu|http://ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources && \
+RUN sed -i 's|http://security.ubuntu.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources && \
     apt-get update && apt-get -y upgrade && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \

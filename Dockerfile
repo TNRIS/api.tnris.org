@@ -38,10 +38,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     nginx=1.30.7*
 
 # Setup pyenv dependencies
-RUN apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev python3-dev libffi-dev libpq-dev git
+RUN apt-get update && apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev python3-dev libffi-dev libpq-dev git
 
 # Upgrade ubuntu
-RUN apt-get -y upgrade
+RUN apt-get update && apt-get -y upgrade
 
 # Download and install pyenv 
 RUN curl -fsSL https://pyenv.run | bash

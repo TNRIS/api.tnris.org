@@ -7,21 +7,24 @@ ENV DEBIAN_FRONTEND=noninteractive
 # obsolete
 # RUN echo "deb http://ubuntu.com noble universe" >> /etc/apt/sources.list
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates \
-    curl \
-    gnupg2 \
-    lsb-release \
-    ubuntu-keyring \
-    python3 \
-    python3-pip \
-    python3-venv \
-    supervisor \
-    libpq-dev \
-    jq \
-    binutils \
-    libproj-dev \
-    gdal-bin
+RUN for i in 1 2 3; do \
+        apt-get update && apt-get install -y --fix-missing--no-install-recommends \
+            ca-certificates \
+            curl \
+            gnupg2 \
+            lsb-release \
+            ubuntu-keyring \
+            python3 \
+            python3-pip \
+            python3-venv \
+            supervisor \
+            libpq-dev \
+            jq \
+            binutils \
+            libproj-dev \
+            gdal-bin \
+        && break || sleep 15; \
+    done
 
 # Add the official NGINX signing key, repository, and APT pinning
 RUN curl -fsSL https://nginx.org/keys/nginx_signing.key | gpg --dearmor \

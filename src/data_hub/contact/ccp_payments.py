@@ -67,8 +67,10 @@ class SubmitFormViewSetSuper(CcpViewSet):
         send_to=os.environ.get("MAIL_DEFAULT_TO"),
         reply_to="unknown@tnris.org",
     ):
+        print('sending email')
         email = EmailMessage(subject, body, send_from, [send_to], reply_to=[reply_to])
         email.send(fail_silently=False)
+        print('email sent')
         return
 
     def create_super(self, request, format=None):

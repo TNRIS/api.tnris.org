@@ -84,6 +84,7 @@ RUN pip3 install awscli --upgrade
 # Setup Django environment
 ENV PYTHONPATH $PYTHONPATH: /src/data_hub
 ENV DJANGO_SETTINGS_MODULE data_hub.production_settings
+ENV PYTHONUNBUFFERED=1
 
 # Setup staticfiles
 RUN chmod -R 777 /src/data_hub/static
@@ -97,6 +98,10 @@ COPY django.conf /etc/nginx/conf.d/django.conf
 RUN mkdir -p /var/log/supervisor
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY gunicorn.conf /etc/supervisor/conf.d/gunicorn.conf
+
+# Create symlinks for nginx logs
+RUN ln -sf /dev/stdout /var/log/nginx/access.log \
+    && ln -sf /dev/stderr /var/log/nginx/error.log
 
 # Expose port
 EXPOSE 1969

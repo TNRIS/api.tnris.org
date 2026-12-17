@@ -8,6 +8,7 @@ from django.dispatch import receiver
 from modules import api_helper
 from .models import EmailTemplate, OrderType, OrderDetailsType
 from .serializers import *
+import traceback
 
 import requests, os, json, re, sys, hashlib, secrets, time
 import logging, watchtower
@@ -68,10 +69,15 @@ class SubmitFormViewSetSuper(CcpViewSet):
         reply_to="unknown@tnris.org",
     ):
         print('sending email')
-        email = EmailMessage(subject, body, send_from, [send_to], reply_to=[reply_to])
-        email.send(fail_silently=False)
-        print('email sent')
-        return
+        try:
+            email = EmailMessage(subject, body, send_from, [send_to], reply_to=[reply_to])
+            email.send(fail_silently=False)
+            print('email sent')
+            return
+        except Exception as e:
+            print(f'Error thrown {e}')
+            traceback.print_exc()
+            raise          
 
     def create_super(self, request, format=None):
         # get email template for form. if bad form, return error
